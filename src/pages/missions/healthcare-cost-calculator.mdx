@@ -1,0 +1,16 @@
+---
+layout: '../../layouts/MarkdownLayout.astro'
+title: "What happens when you change an answer?"
+description: "Building a React healthcare cost calculator that lets visitors revisit choices and carries their recommendations into a follow-up form."
+pubDate: 2026-11-28
+---
+
+# {frontmatter.title}
+
+A visitor comparing healthcare costs might change an answer halfway through. In this calculator, that choice could change which question came next, the estimate on screen, and the recommendation sent with a follow-up request. I built the question flow and results in React inside an existing WordPress site.
+
+I split the questions and results into reusable components. Each step checked for a required selection before the visitor could continue. I wired step navigation into browser history so the Back button could take someone to an earlier question. For calculator inputs, I waited for a pause between changes before updating the calculation.
+
+The follow-up form was part of the same interaction. I passed the visitor’s selections and calculated recommendation into HubSpot, so the submitted form carried the context behind the result. I also added events for starts, selections, and navigation so the team could distinguish someone opening the tool from someone working through it.
+
+[All missions](/missions)
