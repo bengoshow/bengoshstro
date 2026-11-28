@@ -7,10 +7,14 @@ pubDate: 2026-11-28
 
 # {frontmatter.title}
 
-A writer hands over copy for a page. Which page in the site plan does it belong to? Has an editor signed off on this version? Does the design team know what components the content calls for? When those answers live in different places, someone has to piece them back together.
+On earlier site builds, our team tracked content across at least nine places. By the time copy reached a developer, someone still had to work out which page it belonged on, how it fit the design, and whether anyone had signed off. I’m building a WordPress intake workspace that starts with the site architecture and gives writers, editors, and designers a shared place to answer those questions.
 
-I’m building a proof of concept that puts content intake inside WordPress. The idea is to let contributors enter content in the context of the page it belongs to, with the site architecture guiding what we ask them for. An editor could review and sign off on that content in the same place. A designer could then look at what the page actually needs and identify the components to design.
+Take a call to action. The page layout tells WordPress to ask the writer for a heading, a sentence, and a button link. A missing link stops submission. A long heading gets a suggestion, so the writer can still use the words the page needs. Each section has its own assignment and review status. An editor can send it back for changes or approve it, and the designer knows which component needs to accommodate that copy. Placing approved copy directly into the finished page is a later phase.
 
-The platform is also my test case for autonomous development with Claude, Codex, and Cursor. I’m exploring how much of the work between describing a feature, implementing it, and checking its behavior can run autonomously. For this project, a useful QA question is whether the content an editor signs off on is the same version a designer sees. That’s the kind of check I want the workflow to support.
+## How I run implementation and QA
+
+I use Claude Code, Codex, and Cursor with separate builder and reviewer roles. I approve the plan and scope each pull request. The builder implements the change and supplies test results. A different agent checks out the change and tests it against the spec. I make the merge decision after review and CI.
+
+Autosave showed why I wanted an independent reviewer. A writer could finish a sentence while an earlier save was still in flight. If the editor treated that response as the latest draft, the writer could lose the end of the sentence. The problem survived two rounds of fixes. The Jest suite now recreates that exact sequence and checks that the newer text survives. That gives me a concrete check to use the next time we touch the editor.
 
 [All missions](/missions)
