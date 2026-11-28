@@ -1,0 +1,16 @@
+---
+layout: '../../layouts/MarkdownLayout.astro'
+title: "Bringing content intake into WordPress"
+description: "A WordPress proof of concept for collecting content against a site plan, and a test of how far AI tools can take implementation and QA."
+pubDate: 2026-11-28
+---
+
+# {frontmatter.title}
+
+A writer hands over copy for a page. Which page in the site plan does it belong to? Has an editor signed off on this version? Does the design team know what components the content calls for? When those answers live in different places, someone has to piece them back together.
+
+I’m building a proof of concept that puts content intake inside WordPress. The idea is to let contributors enter content in the context of the page it belongs to, with the site architecture guiding what we ask them for. An editor could review and sign off on that content in the same place. A designer could then look at what the page actually needs and identify the components to design.
+
+The platform is also my test case for autonomous development with Claude, Codex, and Cursor. I’m exploring how much of the work between describing a feature, implementing it, and checking its behavior can run autonomously. For this project, a useful QA question is whether the content an editor signs off on is the same version a designer sees. That’s the kind of check I want the workflow to support.
+
+[All missions](/missions)
