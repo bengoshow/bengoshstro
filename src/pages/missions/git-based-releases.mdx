@@ -1,15 +1,17 @@
 ---
 layout: '../../layouts/MarkdownLayout.astro'
-title: "Moving a web team from SFTP to Git"
-description: "How I changed our department’s release workflow and taught it to a developer joining a project."
+title: "Moving a web team from SFTP to CI/CD"
+description: "How automated builds and tests gave our team a way to check release readiness, and how I taught junior developers to collaborate with Git Flow."
 pubDate: 2026-11-28
 ---
 
 # {frontmatter.title}
 
-Our department used to deploy website changes by transferring files over SFTP. As a senior developer, I introduced Git and feature tracking. Developers could work on a feature in its own branch, and our merge workflow drove automated builds, tests, and deployments to staging and production.
+Our web team deployed changes by transferring files over SFTP. Before a feature went live, I wanted anyone on the team to be able to answer two questions with confidence. Had the tests passed? Had the code built successfully? As a senior developer, I moved our department to Git and set up a CI/CD workflow that automated the tests, builds, and deployments to staging and production.
 
-Teaching that workflow became part of my role as Associate Director of Development. When a developer joined a WordPress project, we paired to get the site running locally and connect the theme to its repository. I asked them to bring changes back on feature branches as pull requests. They could own the implementation, and I had a specific change to review with them.
+I also introduced Git Flow to give junior developers a shared way to work on the same project. Each developer could make changes on a feature branch, open a pull request when the work was ready for review, and see how it would come together with the rest of the team’s work.
+
+As Associate Director of Development, I taught that workflow on real projects. When a developer joined a WordPress project, we paired to get the site running locally and connect the theme to its repository. I asked them to bring changes back on feature branches as pull requests. They could own the implementation, and I had a specific change to review with them.
 
 That developer went on to contribute responsive images, event tracking, and keyboard behavior to a site we launched. Those were their contributions. My part was getting them set up to do the work, making the review expectations clear, and recognizing their work at launch.
 
