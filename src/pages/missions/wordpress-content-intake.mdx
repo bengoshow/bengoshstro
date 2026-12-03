@@ -1,0 +1,21 @@
+---
+layout: "../../layouts/MarkdownLayout.astro"
+title: "How I coordinate AI development on a content intake platform build"
+description: "To develop, test and deploy a content intake and review platform, I give coding agents separate implementation and QA responsibilities, with specific checks for each pull request."
+pubDate: 2026-11-28
+---
+
+# {frontmatter.title}
+
+On other projects, our team tracked client-submitted content across at least nine places. I’m building a WordPress workspace where the site plan determines what copy each page needs, writers submit it section by section, editors sign off, and designers can see which components the approved copy calls for.
+
+I coordinate the work across Claude Code, Codex, and Cursor. I approve a plan small enough for one pull request. One agent builds the feature and supplies its test results. A different agent takes a fresh checkout, checks the behavior against the spec, and sends findings back to the builder. I decide when the evidence supports merging.
+
+## What I ask the reviewer to check
+
+- **Security.** A writer assigned to one section can edit its copy. That assignment shouldn’t give them permission to approve it or edit someone else’s section. The WordPress smoke tests exercise permissions through the REST API, the same path the workspace uses.
+- **Performance.** Writers can type continuously without sending a save request for every keystroke. A Jest test checks that repeated typing triggers only one save per interval. For the overview screen, I set a separate target to verify before intake opens: under two seconds with 40 pages and 200 sections.
+- **Accessibility.** When a writer enters an invalid button URL, the error belongs to the URL input, even though the button label sits right beside it. Review led to field-specific error associations for link and image inputs. The release plan also calls for keyboard and screen-reader checks, including where focus lands after an editor approves a section.
+- **Reliability.** A writer might finish a sentence while an earlier save is still in flight. Review found that the response could wipe out the newer text, even after two attempted fixes. A regression test now holds the first save open, simulates more typing, and checks that those words survive when the response arrives.
+
+[All missions](/missions)

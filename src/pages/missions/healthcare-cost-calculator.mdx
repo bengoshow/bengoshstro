@@ -1,0 +1,18 @@
+---
+layout: "../../layouts/MarkdownLayout.astro"
+title: "What would health sharing cost for me?"
+description: "A React calculator that helps visitors compare private health sharing with their other healthcare options."
+pubDate: 2025-03-11
+---
+
+# {frontmatter.title}
+
+How much would you feel comfortable paying out of pocket for medical care? How could healthcare cost sharing reduce those expenses? Those were a few of the questions included in a calculator I built to help people compare private health sharing with other healthcare options available to them. We also asked about age, current insurance, and Medicare. Those answers shaped which questions came next and the estimate each visitor saw.
+
+Our goal was to give visitors an honest comparison, to see when health sharing could cost less in their specific circumstances, and highlight things a dollar figure couldn’t capture, like a sense of community and flexibility in choosing a provider.
+
+I built the calculator in React within an existing WordPress site. I split the questions and results into reusable components. Each step checked for a required selection before the visitor could continue. I wired step navigation into browser history so the Back button could take someone to an earlier question.
+
+As a marketing tool, the follow-up intake form was part of the same interaction. I passed the visitor’s selections and calculated recommendation into HubSpot, so the submitted form carried the context behind the result.
+
+[All missions](/missions)
